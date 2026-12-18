@@ -24,11 +24,36 @@ Database `tp_manga`, tables:
 * `mangakas`
 * `types_location`
 
-Create it with the DDL script of the project, then load the data set:
+## Setup
 
-```sh
-mysql -u root -p < TP_SQL_Manga_DDL.sql
-```
+The two scripts come from the project statement. Run them in this order, from this directory (prefix with `sudo` if your configuration requires it).
+
+1. Create the database and its tables with [`TP_SQL_Manga_DDL.sql`](TP_SQL_Manga_DDL.sql). It drops any existing `tp_manga` database first.
+
+   ```sh
+   mysql -u root -p < TP_SQL_Manga_DDL.sql
+   ```
+
+   Expected output: the seven tables, then `✔️ Script exécuté avec succès`.
+
+2. Load the test data with [`TP_SQL_Manga_dump_data.sql`](TP_SQL_Manga_dump_data.sql):
+
+   ```sh
+   mysql -u root -p tp_manga < TP_SQL_Manga_dump_data.sql
+   ```
+
+   Expected output:
+
+   ```
+   nb_clients
+   12
+   nb_mangas
+   24
+   nb_locations
+   25
+   ```
+
+The data holds non-Latin-1 characters (for example `Gotōge`): the server must use `utf8mb4`, the default of MySQL 8.0. On an older MySQL or on MariaDB, start the server with `--character-set-server=utf8mb4`, otherwise step 2 fails with `ERROR 1366 Incorrect string value`.
 
 # Tasks
 
